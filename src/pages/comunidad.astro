@@ -1,0 +1,101 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Comunidad — Neurodiverts">
+
+  <section style="padding-top: 120px;">
+    <div class="container" style="padding-top: 60px; padding-bottom: 100px;">
+
+      <div class="reveal">
+        <p class="label">Comunidad</p>
+        <h1 class="heading-lg" style="margin: 16px 0 24px; max-width: 700px;">
+          Un espacio donde no tengas que <span class="text-accent">fingir</span>.
+        </h1>
+        <div class="divider"></div>
+      </div>
+
+      <div class="two-col" style="margin-top: 60px;">
+        <div class="reveal" style="transition-delay: 0.1s;">
+          <h2 class="font-display" style="font-size: 28px; margin-bottom: 20px;">Online primero</h2>
+          <p class="text-body" style="margin-bottom: 24px;">
+            Porque muchos de nosotros no podemos salir de casa. Porque la ansiedad
+            es real. Porque el burnout es real. Porque no deberías tener que gastar
+            toda tu energía en desplazarte para poder acceder a apoyo.
+          </p>
+          <p class="text-body">
+            Grupos de apoyo, espacios de trabajo compartidos virtuales, sesiones
+            temáticas, recursos accesibles. Todo diseñado por personas que entienden
+            lo que necesitas porque lo necesitan también.
+          </p>
+        </div>
+
+        <div class="reveal" style="transition-delay: 0.2s;">
+          <h2 class="font-display" style="font-size: 28px; margin-bottom: 20px;">Presencial donde crezcamos</h2>
+          <p class="text-body" style="margin-bottom: 24px;">
+            El contacto humano importa. Cuando haya masa crítica en una zona,
+            abriremos grupos presenciales. Empezando por Betanzos y A Coruña,
+            expandiendo donde la comunidad pida.
+          </p>
+          <p class="text-body">
+            Espacios sensorialmente amigables. Sin luces fluorescentes.
+            Sin expectativas de socialización forzada.
+            Donde puedas estar sin tener que estar "bien".
+          </p>
+        </div>
+      </div>
+
+      <!-- Estado actual -->
+      <div class="reveal" style="transition-delay: 0.3s; margin-top: 80px;">
+        <div class="status-box">
+          <div class="status-box__bar" aria-hidden="true"></div>
+          <p class="label" style="margin-bottom: 16px;">Estado actual — sin filtros</p>
+          <p class="font-body" style="font-size: 18px; font-weight: 500; color: var(--black); margin-bottom: 20px;">
+            La comunidad todavía no está activa.
+          </p>
+          <p class="text-body" style="margin-bottom: 28px;">
+            Estamos construyendo los cimientos. Para que cuando abramos las puertas,
+            el espacio sea seguro, bien pensado y sostenible. No vamos a abrir por abrir.
+            Pero si quieres ser de las primeras personas en saberlo, escríbenos.
+          </p>
+          <a
+            href="mailto:hola@neurodivert.org?subject=Quiero%20unirme%20a%20la%20comunidad"
+            class="btn btn--primary"
+          >
+            Avísame cuando abra
+          </a>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="reveal" style="transition-delay: 0.4s; margin-top: 80px;">
+        <div style="text-align: center; padding: 60px 0; border-top: 1px solid var(--border-light);">
+          <p class="font-display heading-sm" style="margin-bottom: 24px;">¿No puedes esperar?</p>
+          <p class="text-body" style="margin-bottom: 32px;">
+            La mejor forma de acelerar esto es apoyar el proyecto.
+          </p>
+          <a href="/como-ayudar" class="btn btn--dark">Cómo ayudar →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  .status-box {
+    padding: 48px;
+    background: var(--cream-dark);
+    position: relative;
+  }
+
+  .status-box__bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--red);
+  }
+</style>

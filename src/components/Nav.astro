@@ -1,0 +1,217 @@
+---
+const currentPath = Astro.url.pathname;
+
+const links = [
+  { href: '/quienes-somos', label: 'Quiénes somos' },
+  { href: '/mision', label: 'Nuestra misión' },
+  { href: '/como-ayudar', label: 'Cómo ayudar' },
+  { href: '/comunidad', label: 'Comunidad' },
+  { href: '/contacto', label: 'Contacto' },
+];
+---
+
+<nav class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="/" class="nav__logo">
+      <div class="nav__logo-circle">N</div>
+      <span class="nav__logo-text">neurodiverts</span>
+    </a>
+
+    <!-- Desktop -->
+    <div class="nav__links">
+      {links.map((link) => (
+        <a
+          href={link.href}
+          class:list={['nav__link', { 'nav__link--active': currentPath === link.href || currentPath === link.href + '/' }]}
+        >
+          {link.label}
+        </a>
+      ))}
+      <a href="/como-ayudar" class="btn btn--primary btn--small">Apoya</a>
+    </div>
+
+    <!-- Mobile toggle -->
+    <button class="nav__toggle" id="nav-toggle" aria-label="Menú">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div class="nav__mobile" id="nav-mobile">
+  <a href="/" class="nav__mobile-link font-display">Inicio</a>
+  {links.map((link) => (
+    <a href={link.href} class="nav__mobile-link font-display">{link.label}</a>
+  ))}
+</div>
+
+<style>
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 0 clamp(20px, 4vw, 60px);
+    transition: all 0.4s ease;
+  }
+
+  .nav.is-scrolled {
+    background: rgba(245, 242, 236, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(26, 23, 20, 0.08);
+  }
+
+  .nav__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 80px;
+    transition: height 0.4s ease;
+  }
+
+  .nav.is-scrolled .nav__inner {
+    height: 64px;
+  }
+
+  .nav__logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .nav__logo-circle {
+    width: 36px;
+    height: 36px;
+    background: var(--red);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: -1px;
+  }
+
+  .nav__logo-text {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--black);
+    letter-spacing: -0.5px;
+  }
+
+  .nav__links {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+  }
+
+  .nav__link {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--black);
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    padding: 4px 0;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s ease;
+    text-decoration: none;
+  }
+
+  .nav__link:hover {
+    color: var(--red);
+  }
+
+  .nav__link--active {
+    color: var(--red);
+    font-weight: 600;
+    border-bottom-color: var(--red);
+  }
+
+  .nav__toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .nav__toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--black);
+    transition: all 0.3s ease;
+  }
+
+  .nav__toggle span:last-child {
+    width: 16px;
+  }
+
+  .nav__mobile {
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    background: var(--cream);
+    padding-top: 100px;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .nav__mobile.is-open {
+    display: flex;
+  }
+
+  .nav__mobile-link {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--black);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .nav__mobile-link:hover {
+    color: var(--red);
+  }
+
+  @media (max-width: 768px) {
+    .nav__links {
+      display: none;
+    }
+
+    .nav__toggle {
+      display: flex;
+    }
+  }
+</style>
+
+<script>
+  // Scroll effect
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      nav?.classList.add('is-scrolled');
+    } else {
+      nav?.classList.remove('is-scrolled');
+    }
+  });
+
+  // Mobile menu
+  const toggle = document.getElementById('nav-toggle');
+  const mobile = document.getElementById('nav-mobile');
+  toggle?.addEventListener('click', () => {
+    mobile?.classList.toggle('is-open');
+  });
+</script>

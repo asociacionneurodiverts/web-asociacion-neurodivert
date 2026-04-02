@@ -1,0 +1,166 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const phases = [
+  { num: '01', title: 'Recursos reales', desc: 'Guías escritas por neurodivergentes para neurodivergentes. Sin filtro clínico. Sin condescendencia. Información que sirve de verdad.', status: 'En desarrollo', active: true },
+  { num: '02', title: 'Comunidad de iguales', desc: 'Grupos online y presenciales. Un espacio donde no tengas que explicar por qué necesitas salir de la sala, o por qué no puedes hablar por teléfono.', status: 'Próximamente', active: false },
+  { num: '03', title: 'Oportunidades y visibilidad', desc: 'Becas, formación, visibilidad profesional. Priorizar a los nuestros. Porque el talento neurodivergente existe — lo que falta son puertas abiertas.', status: 'Futuro', active: false },
+  { num: '04', title: 'Infraestructura propia', desc: 'Directorio de profesionales ND-friendly. Red de empresas. Espacios físicos. Construir lo que no existe en lugar de suplicar que nos incluyan.', status: 'Futuro', active: false },
+  { num: '05', title: 'Empoderamiento económico', desc: 'Economía colaborativa entre neurodivergentes. Herramientas propias. Porque la autonomía económica es libertad.', status: 'Futuro', active: false },
+  { num: '06', title: 'Cambio cultural global', desc: 'Presencia internacional. Influencia en políticas públicas. No pedir un sitio en la mesa — construir nuestra propia mesa.', status: 'Visión', active: false },
+];
+
+const manifesto = [
+  { text: 'Somos las personas que nunca encajaron.', style: 'headline' },
+  { text: 'Las que fingen entender las normas sociales. Las que necesitan tres horas para recuperarse de una reunión. Las que tienen mil ideas a la vez y ninguna estructura para ejecutarlas.', style: 'body' },
+  { text: 'Nos dijeron que estábamos rotos. Que necesitábamos arreglo. Que el problema éramos nosotros.', style: 'body' },
+  { text: 'Pero el problema nunca fuimos nosotros.', style: 'strong' },
+  { text: 'El problema es un mundo construido sin contar con nosotros. Con nuestros ritmos. Con nuestra forma de pensar. Con nuestra forma de sentir.', style: 'body' },
+  { text: 'Neurodiverts no existe para ayudarte a encajar en ese mundo.', style: 'strong' },
+  { text: 'Existe para construir uno nuevo.', style: 'strong' },
+  { text: 'Uno donde la ansiedad no sea una debilidad sino una señal de que algo está mal en el entorno. Donde el burnout no sea culpa tuya sino del sistema que te exige funcionar como no puedes. Donde ser diferente no sea un diagnóstico — sea una forma legítima de estar en el mundo.', style: 'body' },
+  { text: 'Vamos a crear recursos hechos por nosotros. Comunidad entre iguales. Oportunidades que no dependan de saber jugar un juego social que no entendemos. Infraestructura propia. Economía propia.', style: 'body' },
+  { text: 'Y vamos a hacerlo a nuestra manera: online primero, porque muchos no pueden salir de casa. Presencial donde la comunidad crezca, porque el contacto también importa. Desde Betanzos para el mundo, porque la ambición no tiene código postal.', style: 'body' },
+  { text: 'Se acabó pedir permiso para existir.', style: 'final' },
+  { text: 'Se acabó.', style: 'final' },
+];
+---
+
+<Layout title="Nuestra misión — Neurodiverts">
+
+  <!-- Header -->
+  <section style="padding-top: 120px;">
+    <div class="container" style="padding-top: 60px;">
+      <div class="reveal">
+        <p class="label">Nuestra misión</p>
+        <h1 class="heading-lg" style="margin: 16px 0 32px; max-width: 800px;">
+          No queremos encajar.<br />
+          Queremos <span class="text-accent">construir</span>.
+        </h1>
+        <div class="divider"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Manifiesto completo -->
+  <section class="bg-black" style="padding: 80px 0; margin-top: 60px;">
+    <div class="container" style="max-width: 800px;">
+      <div class="reveal">
+        <p class="label label--light" style="margin-bottom: 32px;">Manifiesto completo</p>
+      </div>
+
+      {manifesto.map((line, i) => (
+        <div class="reveal" style={`transition-delay: ${i * 0.05}s;`}>
+          <p class:list={[
+            'manifesto-line',
+            `manifesto-line--${line.style}`,
+            'font-body',
+            { 'font-display': line.style !== 'body' }
+          ]}>
+            {line.text}
+          </p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Hoja de ruta -->
+  <section class="section">
+    <div class="container">
+      <div class="reveal">
+        <p class="label">Hoja de ruta</p>
+        <h2 class="heading-md" style="margin: 16px 0 60px;">
+          6 fases. <span class="text-accent">Sin fecha límite.</span>
+        </h2>
+      </div>
+
+      {phases.map((phase, i) => (
+        <div class="reveal phase" style={`transition-delay: ${i * 0.08}s;`}>
+          <div class="phase__number">{phase.num}</div>
+          <div>
+            <h3 class="phase__title">{phase.title}</h3>
+            <p class="phase__desc">{phase.desc}</p>
+          </div>
+          <div class:list={['phase__status', { 'phase__status--active': phase.active }]}>
+            {phase.status}
+          </div>
+        </div>
+      ))}
+
+      <!-- Modelo mixto -->
+      <div class="reveal" style="transition-delay: 0.5s;">
+        <div class="quote-block" style="margin-top: 60px;">
+          <p class="text-body">
+            <strong style="color: var(--black);">Modelo mixto:</strong> online primero,
+            presencial donde la comunidad crezca. Especialmente pensado para personas con
+            ansiedad, depresión o burnout neurodivergente — nadie se queda sin apoyo
+            por no poder moverse de casa.
+          </p>
+        </div>
+      </div>
+
+      <!-- Dominios -->
+      <div class="reveal" style="transition-delay: 0.6s; margin-top: 40px; display: flex; gap: 24px; flex-wrap: wrap;">
+        <div class="domain-tag">
+          <span class="domain-tag__label">ONG:</span>
+          <span class="domain-tag__value">neurodivert.org</span>
+        </div>
+        <div class="domain-tag">
+          <span class="domain-tag__label">Empresa futura:</span>
+          <span class="domain-tag__value">neurodiverts.com</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  .manifesto-line {
+    margin-bottom: 20px;
+    line-height: 1.7;
+  }
+
+  .manifesto-line--headline {
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 700;
+    font-style: italic;
+    color: var(--cream);
+  }
+
+  .manifesto-line--body {
+    font-size: 17px;
+    font-weight: 400;
+    color: rgba(245, 242, 236, 0.7);
+  }
+
+  .manifesto-line--strong {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--cream);
+  }
+
+  .manifesto-line--final {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 700;
+    font-style: italic;
+    color: var(--red);
+  }
+
+  .domain-tag {
+    padding: 16px 24px;
+    background: var(--cream-dark);
+    font-size: 13px;
+  }
+
+  .domain-tag__label {
+    color: var(--text-muted);
+  }
+
+  .domain-tag__value {
+    font-weight: 600;
+    color: var(--black);
+  }
+</style>

@@ -1,0 +1,109 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const ways = [
+  {
+    icon: '♥',
+    title: 'Dona',
+    desc: 'Cada euro va directamente a construir los recursos y la infraestructura que esta comunidad necesita. Sin intermediarios, sin burocracia innecesaria.',
+    cta: 'Escríbenos para donar',
+    subject: 'Quiero donar',
+  },
+  {
+    icon: '◆',
+    title: 'Hazte socio/a',
+    desc: 'Ser socio/a es más que una cuota. Es decir: creo en esto. Quiero que exista. Y quiero ser parte desde el principio.',
+    cta: 'Hazte socio/a',
+    subject: 'Quiero ser socio/a',
+  },
+  {
+    icon: '✦',
+    title: 'Voluntariado',
+    desc: '¿Sabes diseñar, escribir, programar, organizar? ¿Sabes escuchar? Necesitamos de todo. No hay tarea pequeña.',
+    cta: 'Ofrece tu tiempo',
+    subject: 'Quiero ser voluntario/a',
+  },
+  {
+    icon: '◎',
+    title: 'Difunde',
+    desc: 'Comparte esta web. Habla de nosotros. Menciona Neurodiverts cuando alguien diga "ojalá existiera algo así". Existimos.',
+    cta: 'Comparte ahora',
+    subject: 'Quiero ayudar difundiendo',
+  },
+  {
+    icon: '⬡',
+    title: 'Colabora como empresa',
+    desc: '¿Tu empresa quiere ser parte del cambio? Patrocinios, colaboraciones, espacios — hablemos.',
+    cta: 'Contacta con nosotros',
+    subject: 'Colaboración empresarial',
+  },
+];
+---
+
+<Layout title="Cómo ayudar — Neurodiverts">
+
+  <section style="padding-top: 120px;">
+    <div class="container" style="padding-top: 60px; padding-bottom: 100px;">
+
+      <div class="reveal">
+        <p class="label">Cómo ayudar</p>
+        <h1 class="heading-lg" style="margin: 16px 0 24px; max-width: 700px;">
+          Sin recursos, esto es <span class="text-accent">solo una idea</span>.
+        </h1>
+        <p class="text-body--lg" style="max-width: 600px; margin-bottom: 0;">
+          Vamos con total honestidad: acabamos de nacer. No tenemos financiación,
+          no tenemos equipo, no tenemos nada excepto la convicción de que esto tiene
+          que existir. Y la tuya.
+        </p>
+        <div class="divider"></div>
+      </div>
+
+      <div class="grid-cards--wide" style="margin-top: 60px;">
+        {ways.map((item, i) => (
+          <div class="reveal" style={`transition-delay: ${i * 0.1}s;`}>
+            <div class="help-card">
+              <div class="card__icon" style="font-size: 36px;">{item.icon}</div>
+              <h3 class="font-display" style="font-size: 24px; margin-bottom: 16px;">{item.title}</h3>
+              <p class="card__text" style="margin-bottom: 28px; flex: 1;">{item.desc}</p>
+              <a
+                href={`mailto:hola@neurodivert.org?subject=${encodeURIComponent(item.subject)}`}
+                class="btn btn--primary btn--small"
+                style="align-self: flex-start;"
+              >
+                {item.cta}
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Quote final -->
+      <div class="reveal" style="transition-delay: 0.6s; margin-top: 80px;">
+        <div class="bg-black" style="padding: 48px; text-align: center;">
+          <p class="font-display" style="font-size: clamp(20px, 3vw, 28px); font-weight: 400; font-style: italic; line-height: 1.5; color: var(--cream);">
+            "No necesitas ser neurodivergente para apoyar esto.
+            Necesitas creer que el mundo puede ser mejor."
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  .help-card {
+    background: var(--white);
+    padding: 40px;
+    border-top: 3px solid var(--red);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease;
+  }
+
+  .help-card:hover {
+    transform: translateY(-4px);
+  }
+</style>

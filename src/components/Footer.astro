@@ -1,0 +1,116 @@
+---
+const pages = [
+  { href: '/', label: 'Inicio' },
+  { href: '/quienes-somos', label: 'Quiénes somos' },
+  { href: '/mision', label: 'Nuestra misión' },
+  { href: '/como-ayudar', label: 'Cómo ayudar' },
+  { href: '/comunidad', label: 'Comunidad' },
+  { href: '/contacto', label: 'Contacto' },
+];
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <div class="footer__logo font-display">neurodiverts</div>
+        <p class="footer__desc">
+          Asociación sin ánimo de lucro. Betanzos, Galicia, España.
+          Fundada en diciembre de 2025.
+        </p>
+      </div>
+
+      <div>
+        <div class="label label--light" style="margin-bottom: 16px;">Páginas</div>
+        {pages.map((page) => (
+          <a href={page.href} class="footer__link">{page.label}</a>
+        ))}
+      </div>
+
+      <div>
+        <div class="label label--light" style="margin-bottom: 16px;">Contacto</div>
+        <a href="mailto:hola@neurodivert.org" class="footer__link">
+          hola@neurodivert.org
+        </a>
+        <p class="footer__address">
+          Betanzos, A Coruña<br />Galicia, España
+        </p>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>© 2025 Asociación Neurodiverts. Sin filtros. Sin perfección. Exactamente como somos.</p>
+      <p>neurodivert.org</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--black);
+    padding: 60px 0 40px;
+    border-top: 3px solid var(--red);
+  }
+
+  .footer__grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+  }
+
+  .footer__logo {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 16px;
+  }
+
+  .footer__desc {
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(245, 242, 236, 0.5);
+    max-width: 320px;
+  }
+
+  .footer__link {
+    display: block;
+    font-size: 14px;
+    color: rgba(245, 242, 236, 0.6);
+    text-decoration: none;
+    padding: 4px 0;
+    transition: color 0.3s;
+  }
+
+  .footer__link:hover {
+    color: var(--red);
+  }
+
+  .footer__address {
+    font-size: 13px;
+    color: rgba(245, 242, 236, 0.4);
+    margin-top: 12px;
+    line-height: 1.6;
+  }
+
+  .footer__bottom {
+    border-top: 1px solid rgba(245, 242, 236, 0.08);
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer__bottom p {
+    font-size: 12px;
+    color: rgba(245, 242, 236, 0.3);
+  }
+
+  @media (max-width: 768px) {
+    .footer__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

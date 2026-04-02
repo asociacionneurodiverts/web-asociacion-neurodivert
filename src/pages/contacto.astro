@@ -1,0 +1,120 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const contactLinks = [
+  { label: 'Donaciones', subject: 'Quiero donar' },
+  { label: 'Hacerse socio/a', subject: 'Quiero ser socio/a' },
+  { label: 'Voluntariado', subject: 'Quiero ser voluntario/a' },
+  { label: 'Colaboración empresarial', subject: 'Colaboración empresarial' },
+  { label: 'Prensa y medios', subject: 'Prensa / medios' },
+  { label: 'Cualquier otra cosa', subject: 'Hola' },
+];
+---
+
+<Layout title="Contacto — Neurodiverts">
+
+  <section style="padding-top: 120px;">
+    <div class="container" style="padding-top: 60px; padding-bottom: 100px;">
+
+      <div class="reveal">
+        <p class="label">Contacto</p>
+        <h1 class="heading-lg" style="margin: 16px 0 24px; max-width: 600px;">
+          Escríbenos. <span class="text-accent">En serio.</span>
+        </h1>
+        <p class="text-body--lg" style="max-width: 500px;">
+          No hay formulario de contacto corporativo. No hay chatbot.
+          Hay un email y una persona al otro lado.
+        </p>
+        <div class="divider"></div>
+      </div>
+
+      <div class="two-col" style="margin-top: 60px;">
+
+        <!-- Left: email + links -->
+        <div class="reveal" style="transition-delay: 0.1s;">
+          <a href="mailto:hola@neurodivert.org" class="email-hero">
+            <p class="label label--light" style="margin-bottom: 20px;">Email</p>
+            <p class="email-hero__address font-display">hola@neurodivert.org</p>
+            <p class="email-hero__note">Responde Victorino. Puede tardar, pero responde.</p>
+          </a>
+
+          <div style="margin-top: 32px;">
+            {contactLinks.map((item) => (
+              <a
+                href={`mailto:hola@neurodivert.org?subject=${encodeURIComponent(item.subject)}`}
+                class="contact-link"
+              >
+                {item.label} <span class="contact-link__arrow">→</span>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <!-- Right: info boxes -->
+        <div class="reveal" style="transition-delay: 0.2s;">
+          <div class="info-box" style="margin-bottom: 32px;">
+            <p class="label" style="margin-bottom: 16px;">Sede</p>
+            <p class="font-display" style="font-size: 22px; margin-bottom: 8px;">
+              Betanzos, A Coruña
+            </p>
+            <p class="text-body--sm" style="color: var(--text-muted);">
+              Galicia, España · Con visión internacional
+            </p>
+          </div>
+
+          <div class="info-box" style="margin-bottom: 32px;">
+            <p class="label" style="margin-bottom: 16px;">Dominios</p>
+            <p class="font-body" style="font-size: 16px; font-weight: 500; margin-bottom: 8px;">
+              neurodivert.org <span style="color: var(--text-light); font-weight: 400;">— ONG</span>
+            </p>
+            <p class="font-body" style="font-size: 16px; font-weight: 500;">
+              neurodiverts.com <span style="color: var(--text-light); font-weight: 400;">— empresa (futuro)</span>
+            </p>
+          </div>
+
+          <div class="cta-box">
+            <p class="font-display" style="font-size: 18px; font-style: italic; line-height: 1.6; color: var(--black);">
+              "Prefiero un email de alguien que dude a un silencio
+              de alguien que quería escribir y no se atrevió."
+            </p>
+            <p class="label" style="margin-top: 16px;">— Victorino</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  .email-hero {
+    display: block;
+    background: var(--black);
+    padding: 48px;
+    text-decoration: none;
+    transition: transform 0.3s ease;
+  }
+
+  .email-hero:hover {
+    transform: translateY(-2px);
+  }
+
+  .email-hero__address {
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 700;
+    color: var(--cream);
+    word-break: break-all;
+  }
+
+  .email-hero__note {
+    font-size: 14px;
+    color: rgba(245, 242, 236, 0.5);
+    margin-top: 20px;
+  }
+
+  .cta-box {
+    padding: 32px 40px;
+    border: 2px solid var(--red);
+  }
+</style>

@@ -1,0 +1,20 @@
+---
+const shapes = Array.from({ length: 12 }, (_, i) => ({
+  id: i,
+  x: Math.floor(Math.random() * 100),
+  delay: (Math.random() * 8).toFixed(1),
+  duration: (12 + Math.random() * 8).toFixed(1),
+  size: Math.floor(6 + Math.random() * 10),
+  opacity: (0.06 + Math.random() * 0.08).toFixed(2),
+  type: i % 3 === 0 ? 'circle' : i % 3 === 1 ? 'square' : 'diamond',
+}));
+---
+
+<div class="floating-container" aria-hidden="true">
+  {shapes.map((s) => (
+    <div
+      class={`floating-el floating-el--${s.type}`}
+      style={`left: ${s.x}%; width: ${s.size}px; height: ${s.size}px; --float-opacity: ${s.opacity}; animation-duration: ${s.duration}s; animation-delay: ${s.delay}s;`}
+    />
+  ))}
+</div>
