@@ -36,8 +36,8 @@ import Layout from '../layouts/Layout.astro';
 
           <div class="reveal" style="transition-delay: 0.3s;">
             <p class="text-body" style="font-size: 18px; margin-bottom: 28px;">
-              Así que en diciembre de 2025, desde Betanzos — un pueblo de A Coruña
-              que nadie esperaría como epicentro de nada —, fundé Neurodiverts.
+              Así que en diciembre de 2025, desde Betanzos — una ciudad con siglos
+              de historia que ahora también es cuna de algo nuevo —, fundé Neurodiverts.
               Una asociación sin ánimo de lucro con una ambición que suena desproporcionada.
               Y lo es. Porque las necesidades son desproporcionadas.
             </p>
@@ -47,7 +47,8 @@ import Layout from '../layouts/Layout.astro';
             <p class="text-body" style="font-size: 18px; margin-bottom: 28px;">
               De momento somos yo. Una persona, un portátil y una visión que no me
               deja dormir. No tengo equipo, no tengo financiación, no tengo sede.
-              Tengo experiencia vivida, una comunidad que crece en victorinisimo.com,
+              Tengo experiencia vivida, una comunidad que crece en
+              <a href="https://victorinisimo.com" target="_blank" rel="noopener" style="color: var(--red); text-decoration: underline;">victorinisimo.com</a>,
               y la convicción absoluta de que esto tiene que existir.
             </p>
           </div>
@@ -81,7 +82,7 @@ import Layout from '../layouts/Layout.astro';
               <div style="width: 30px; height: 1px; background: var(--red); margin: 20px 0;"></div>
 
               <p style="font-size: 13px; color: rgba(245,242,236,0.5); line-height: 1.7;">
-                Sitio personal: victorinisimo.com
+                <a href="https://victorinisimo.com" target="_blank" rel="noopener" style="color: rgba(245,242,236,0.5); text-decoration: underline; transition: color 0.3s;">victorinisimo.com</a>
               </p>
 
               <div style="margin-top: 32px; padding-top: 16px; border-top: 1px solid rgba(245,242,236,0.1);">
@@ -120,5 +121,14 @@ import Layout from '../layouts/Layout.astro';
     font-weight: 700;
     color: white;
     margin-bottom: 20px;
+  }
+
+  @media (max-width: 768px) {
+    .team-card {
+      max-width: 320px;
+      position: relative;
+      top: 0;
+      padding: 32px;
+    }
   }
 </style>

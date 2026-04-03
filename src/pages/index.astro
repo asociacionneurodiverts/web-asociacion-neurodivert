@@ -6,41 +6,49 @@ import Layout from '../layouts/Layout.astro';
 
   <!-- HERO -->
   <section class="section--hero container">
-    <div class="reveal">
-      <p class="label">Asociación Neurodiverts · Betanzos, Galicia</p>
-    </div>
+    <div class="hero-grid">
+      <div class="hero-grid__text">
+        <div class="reveal">
+          <p class="label">Asociación Neurodiverts · Betanzos, Galicia</p>
+        </div>
 
-    <div class="reveal" style="transition-delay: 0.1s;">
-      <h1 class="heading-xl" style="margin: 24px 0 32px; max-width: 900px;">
-        Se acabó pedir <span class="text-accent">permiso</span> para existir.
-      </h1>
-    </div>
+        <div class="reveal" style="transition-delay: 0.1s;">
+          <h1 class="heading-xl" style="margin: 24px 0 32px; max-width: 900px;">
+            Se acabó pedir <span class="text-accent">permiso</span> para existir.
+          </h1>
+        </div>
 
-    <div class="reveal" style="transition-delay: 0.2s;">
-      <p class="text-body--lg" style="max-width: 640px; margin-bottom: 48px;">
-        No somos una asociación para ayudarte a encajar en el mundo neurotípico.
-        Somos un movimiento para construir nuestras propias estructuras.
-        Sin filtros. Sin perfección. Exactamente como somos.
-      </p>
-    </div>
+        <div class="reveal" style="transition-delay: 0.2s;">
+          <p class="text-body--lg" style="max-width: 640px; margin-bottom: 48px;">
+            No somos una asociación para ayudarte a encajar en el mundo neurotípico.
+            Somos un movimiento para construir nuestras propias estructuras.
+            Sin filtros. Sin perfección. Exactamente como somos.
+          </p>
+        </div>
 
-    <div class="reveal" style="transition-delay: 0.3s; display: flex; gap: 16px; flex-wrap: wrap;">
-      <a href="/como-ayudar" class="btn btn--primary">Apoya el movimiento</a>
-      <a href="/mision" class="btn btn--secondary">Nuestra misión</a>
-    </div>
+        <div class="reveal" style="transition-delay: 0.3s; display: flex; gap: 16px; flex-wrap: wrap;">
+          <a href="/como-ayudar" class="btn btn--primary">Apoya el movimiento</a>
+          <a href="/mision" class="btn btn--secondary">Nuestra misión</a>
+        </div>
 
-    <div class="reveal stats-row" style="transition-delay: 0.5s;">
-      <div>
-        <div class="stat__number">Dic. 2025</div>
-        <div class="stat__label">Fundación</div>
+        <div class="reveal stats-row" style="transition-delay: 0.5s;">
+          <div>
+            <div class="stat__number">Dic. 2025</div>
+            <div class="stat__label">Fundación</div>
+          </div>
+          <div>
+            <div class="stat__number">6 fases</div>
+            <div class="stat__label">Hoja de ruta</div>
+          </div>
+          <div>
+            <div class="stat__number">∞</div>
+            <div class="stat__label">Ambición</div>
+          </div>
+        </div>
       </div>
-      <div>
-        <div class="stat__number">6 fases</div>
-        <div class="stat__label">Hoja de ruta</div>
-      </div>
-      <div>
-        <div class="stat__number">∞</div>
-        <div class="stat__label">Ambición</div>
+
+      <div class="hero-grid__logo reveal" style="transition-delay: 0.3s;">
+        <img src="/logo-neurodiverts.png" alt="Logo Asociación Neurodiverts" class="hero-logo" />
       </div>
     </div>
   </section>
@@ -107,26 +115,26 @@ import Layout from '../layouts/Layout.astro';
       </div>
 
       <div class="grid-cards">
-        <div class="reveal card" style="transition-delay: 0s;">
+        <a href="/como-ayudar" class="reveal card" style="transition-delay: 0s; text-decoration: none;">
           <div class="card__icon">♥</div>
           <h3 class="card__title">Dona</h3>
           <p class="card__text">Sin recursos no hay movimiento. Cada euro cuenta para arrancar.</p>
-        </div>
-        <div class="reveal card" style="transition-delay: 0.1s;">
+        </a>
+        <a href="/como-ayudar" class="reveal card" style="transition-delay: 0.1s; text-decoration: none;">
           <div class="card__icon">◆</div>
           <h3 class="card__title">Hazte socio/a</h3>
           <p class="card__text">Forma parte de la base. Construye con nosotros desde el día uno.</p>
-        </div>
-        <div class="reveal card" style="transition-delay: 0.2s;">
+        </a>
+        <a href="/como-ayudar" class="reveal card" style="transition-delay: 0.2s; text-decoration: none;">
           <div class="card__icon">✦</div>
           <h3 class="card__title">Voluntariado</h3>
           <p class="card__text">Aporta tu tiempo, tu talento, tu experiencia. Necesitamos de todo.</p>
-        </div>
-        <div class="reveal card" style="transition-delay: 0.3s;">
+        </a>
+        <a href="/como-ayudar" class="reveal card" style="transition-delay: 0.3s; text-decoration: none;">
           <div class="card__icon">◎</div>
           <h3 class="card__title">Difunde</h3>
           <p class="card__text">Comparte. Habla. Rompe el silencio. Eso ya es activismo.</p>
-        </div>
+        </a>
       </div>
     </div>
   </section>
@@ -209,5 +217,48 @@ import Layout from '../layouts/Layout.astro';
     margin-bottom: -40px;
     position: relative;
     z-index: 0;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .hero-grid__logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    align-self: start;
+    margin-top: 60px;
+  }
+
+  .hero-logo {
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    filter: drop-shadow(0 16px 32px rgba(26, 23, 20, 0.08));
+    animation: floatLogo 6s ease-in-out infinite;
+  }
+
+  @keyframes floatLogo {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  @media (max-width: 768px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-grid__logo {
+      order: -1;
+      margin-bottom: -10px;
+    }
+
+    .hero-logo {
+      max-width: 180px;
+    }
   }
 </style>
