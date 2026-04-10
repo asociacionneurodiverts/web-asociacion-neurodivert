@@ -33,40 +33,22 @@ import Layout from '../layouts/Layout.astro';
             </p>
           </div>
 
-          <div class="block-dona__methods">
-            <div class="method-card">
-              <div class="method-card__badge">Instantáneo</div>
-              <h3 class="font-display" style="font-size: 22px; margin-bottom: 8px;">Bizum</h3>
-              <p class="card__text" style="margin-bottom: 20px;">
-                La forma más rápida. Abre tu app del banco, Bizum, y envía lo que quieras.
-              </p>
-              <div class="method-card__number">
-                <span class="method-card__label">Número Bizum</span>
-                <span class="method-card__value">684 483 185</span>
-                <button class="method-card__copy" id="copy-bizum">Copiar</button>
-              </div>
-              <p style="font-size: 13px; color: rgba(245,242,236,0.35); margin-top: 12px;">
-                Concepto sugerido: "Donación Neurodiverts"
-              </p>
+          <div class="method-card">
+            <h3 class="font-display" style="font-size: 22px; margin-bottom: 8px;">Transferencia bancaria</h3>
+            <p class="card__text" style="margin-bottom: 20px;">
+              Envía lo que quieras o puedas. Toda donación cuenta. Comisión 0€.
+            </p>
+            <div class="method-card__number">
+              <span class="method-card__label">IBAN</span>
+              <span class="method-card__value">ES40 0049 2379 7121 1492 7018</span>
+              <button class="method-card__copy" id="copy-iban">Copiar</button>
             </div>
-
-            <div class="method-card">
-              <h3 class="font-display" style="font-size: 22px; margin-bottom: 8px;">Transferencia bancaria</h3>
-              <p class="card__text" style="margin-bottom: 20px;">
-                Para donaciones más grandes o si prefieres transferencia directa. Comisión 0€.
-              </p>
-              <div class="method-card__number">
-                <span class="method-card__label">IBAN</span>
-                <button class="method-card__reveal" id="iban-toggle">Mostrar IBAN</button>
-                <div id="iban-value" style="display: none; width: 100%; margin-top: 8px;">
-                  <span class="method-card__value" style="display: block; margin-bottom: 8px;">ES21 0049 5310 5021 1604 5828</span>
-                  <button class="method-card__copy" id="copy-iban">Copiar</button>
-                </div>
-              </div>
-              <p style="font-size: 13px; color: rgba(245,242,236,0.35); margin-top: 12px;">
-                Titular: Asociación Neurodiverts · Banco Santander
-              </p>
-            </div>
+            <p style="font-size: 13px; color: rgba(245,242,236,0.35); margin-top: 12px;">
+              Titular: Asociación Neurodiverts · NIF: G24947095 · Banco Santander
+            </p>
+            <p style="font-size: 13px; color: rgba(245,242,236,0.35); margin-top: 4px;">
+              Concepto sugerido: "Donación Neurodiverts"
+            </p>
           </div>
         </div>
       </div>
@@ -108,17 +90,49 @@ import Layout from '../layouts/Layout.astro';
 
               <div class="socio-paso">
                 <div class="socio-paso__num">2</div>
-                <p class="socio-paso__text">Te enviamos el formulario de alta (si prefieres, puedes pagar por Bizum al 684 483 185 cada mes)</p>
+                <p class="socio-paso__text">Te enviamos el formulario de alta con los datos necesarios</p>
               </div>
 
               <div class="socio-paso">
                 <div class="socio-paso__num">3</div>
+                <p class="socio-paso__text">Realizas la transferencia mensual al IBAN de la asociación</p>
+              </div>
+
+              <div class="socio-paso">
+                <div class="socio-paso__num">4</div>
                 <p class="socio-paso__text">Ya eres parte. Recibirás información del proyecto y voz en las decisiones de la asociación</p>
               </div>
 
               <a href="mailto:hola@neurodivert.org?subject=Quiero%20ser%20socio/a" class="btn btn--primary" style="margin-top: 24px;">
                 Quiero ser socio/a
               </a>
+            </div>
+          </div>
+
+          <!-- Términos y condiciones -->
+          <div class="socio-terminos">
+            <h4 class="font-display" style="font-size: 16px; margin-bottom: 16px;">Términos y condiciones de la cuota de socio/a</h4>
+            <div class="terminos-grid">
+              <div class="termino">
+                <strong>Cuota</strong>
+                <p>La cuota mínima es de 3€/mes. El/la socio/a elige libremente la cantidad que desea aportar por encima de ese mínimo. El pago se realiza mediante transferencia bancaria mensual.</p>
+              </div>
+              <div class="termino">
+                <strong>Qué incluye</strong>
+                <p>Derecho a participar en las asambleas de la asociación, voz y voto en las decisiones, acceso prioritario a actividades y recursos, y comunicación directa sobre el estado del proyecto.</p>
+              </div>
+              <div class="termino">
+                <strong>Alta y baja</strong>
+                <p>El alta se formaliza mediante el formulario que te enviamos por email. La baja es voluntaria en cualquier momento, comunicándola a hola@neurodivert.org. No hay permanencia ni penalización.</p>
+              </div>
+              <div class="termino">
+                <strong>Datos personales</strong>
+                <p>Los datos facilitados se tratarán conforme al RGPD y la LOPDGDD, exclusivamente para la gestión de la relación asociativa. Puedes ejercer tus derechos escribiendo a hola@neurodivert.org.</p>
+              </div>
+              <div class="termino">
+                <strong>Entidad responsable</strong>
+                <p>Asociación Neurodiverts · NIF: G24947095 · Cantón Claudino Pita 4, Portal 4, Planta 4, 15300 Betanzos, A Coruña.</p>
+              </div>
             </div>
           </div>
         </div>
@@ -181,22 +195,8 @@ import Layout from '../layouts/Layout.astro';
 </Layout>
 
 <script>
-  document.getElementById('copy-bizum')?.addEventListener('click', function() {
-    navigator.clipboard.writeText('684483185');
-    this.textContent = '¡Copiado!';
-    setTimeout(() => this.textContent = 'Copiar', 2000);
-  });
-
-  document.getElementById('iban-toggle')?.addEventListener('click', function() {
-    const ibanValue = document.getElementById('iban-value');
-    if (ibanValue) {
-      ibanValue.style.display = 'block';
-      this.style.display = 'none';
-    }
-  });
-
   document.getElementById('copy-iban')?.addEventListener('click', function() {
-    navigator.clipboard.writeText('ES2100495310502116045828');
+    navigator.clipboard.writeText('ES4000492379712114927018');
     this.textContent = '¡Copiado!';
     setTimeout(() => this.textContent = 'Copiar', 2000);
   });
@@ -212,35 +212,16 @@ import Layout from '../layouts/Layout.astro';
     margin-bottom: 40px;
   }
 
-  .block-dona__methods {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-  }
-
   .method-card {
     background: rgba(245, 242, 236, 0.06);
     border: 1px solid rgba(245, 242, 236, 0.1);
     padding: 32px;
     position: relative;
+    max-width: 560px;
   }
 
   .method-card h3 { color: var(--cream); }
   .method-card .card__text { color: rgba(245, 242, 236, 0.6); }
-
-  .method-card__badge {
-    position: absolute;
-    top: 16px;
-    right: 16px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: var(--red);
-    border: 1px solid var(--red);
-    padding: 4px 12px;
-  }
 
   .method-card__number {
     background: rgba(245, 242, 236, 0.08);
@@ -279,23 +260,6 @@ import Layout from '../layouts/Layout.astro';
   }
 
   .method-card__copy:hover { opacity: 0.85; }
-
-  .method-card__reveal {
-    background: transparent;
-    color: var(--red);
-    border: 1px solid var(--red);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    padding: 8px 20px;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-
-  .method-card__reveal:hover {
-    background: var(--red);
-    color: white;
-  }
 
   .block-socio {
     background: var(--white);
@@ -362,6 +326,38 @@ import Layout from '../layouts/Layout.astro';
     color: rgba(26, 23, 20, 0.7);
   }
 
+  .socio-terminos {
+    margin-top: 48px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border-light);
+  }
+
+  .terminos-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .termino {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(26, 23, 20, 0.6);
+  }
+
+  .termino strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--black);
+    margin-bottom: 6px;
+  }
+
+  .termino p {
+    margin: 0;
+  }
+
   .help-card {
     background: var(--white);
     padding: 40px;
@@ -375,7 +371,7 @@ import Layout from '../layouts/Layout.astro';
   .help-card:hover { transform: translateY(-4px); }
 
   @media (max-width: 768px) {
-    .block-dona__methods { grid-template-columns: 1fr; }
     .socio-info { grid-template-columns: 1fr; }
+    .terminos-grid { grid-template-columns: 1fr; }
   }
 </style>
